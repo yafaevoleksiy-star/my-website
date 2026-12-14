@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книги | Моя полиця</title>
+<style>
+*{box-sizing:border-box}body{background:#faf6ec;color:#193a35;margin:auto;width:min(1060px,90%);font:17px/1.55 system-ui}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cecbbd;padding:22px 0}b{font: bold 25px Georgia}h1{font:normal clamp(40px,6vw,74px) Georgia;margin:45px 0 22px}button{background:none;border:1px solid #adbaab;border-radius:30px;padding:10px 18px;font:inherit;color:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#193a35;color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:25px;margin:32px 0}section{background:#eee8d9;padding:28px;border-radius:14px}h2{background:var(--c);color:#fff7dc;width:190px;height:257px;margin:auto;padding:26px 12px 8px 20px;text-align:center;font: bold 26px Georgia;box-shadow:inset 7px 0 #0002,inset 9px 0 #fff3,2px 3px #fffcdf,3px 5px #594632,7px 12px 14px #38251035;border-radius:4px 9px 9px 4px}i{display:block;font:66px Georgia;margin-top:24px;color:#ffda89}h3{margin:18px 0 5px;font-size:18px}summary{cursor:pointer;color:#93512f;font-weight:bold}p{margin-top:8px}footer{padding:18px 0;border-top:1px solid #cecbbd}
+</style>
+<header><b>📚 Моя полиця</b>Українська література</header>
+<h1>Що почитати сьогодні?</h1>
+<nav aria-label="Вибір жанру"><button aria-pressed="true">Усі твори</button><button>Повість</button><button>Поема</button><button>Оповідання</button></nav>
+<main>
+<article data-type="Повість"><section><h2 style="--c:#205b5d">Дорогою<br>ціною<i>≋</i></h2></section>
+<h3>Михайло Коцюбинський</h3>
+<details><summary>Про повість</summary><p>Остап і Соломія тікають від кріпацтва. Дорогою до волі їм доведеться перетнути річку, знайти вихід із плавнів і врятувати одне одного.</p></details></article>
+<article data-type="Поема"><section><h2 style="--c:#a8422b">Давня<br>казка<i>✦</i></h2></section>
+<h3>Леся Українка</h3>
+<details><summary>Про поему</summary><p>Пісні поета допомагають лицареві Бертольду здобути кохання й перемогу в бою. Що станеться, коли поет заспіває про несправедливість самого лицаря?</p></details></article>
+<article data-type="Оповідання"><section><h2 style="--c:#41446c">Білий кінь<br>Шептало<i>♞</i></h2></section>
+<h3>Володимир Дрозд</h3>
+<details><summary>Про оповідання</summary><p>Шептало виривається на волю й бачить у воді своє біле відображення. Чому ж перед поверненням до стайні він вирішує викачатися в багнюці?</p></details></article>
+</main>
+<footer>Книги для читання у 8 класі</footer>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach((button,index)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+ document.querySelectorAll('article').forEach(book=>book.hidden=index!==0 && book.dataset.type!==button.textContent);
+});
+</script></html>
